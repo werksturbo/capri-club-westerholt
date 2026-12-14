@@ -207,15 +207,19 @@
                     button.disabled = true;
                     button.textContent = "Erfolgreich übermittelt";
                 }
-            } catch (fehler) {
-                console.error("CCW Teilemarkt – Mailversand:", fehler);
-                setzeStatus(
-                    form,
-                    "Leider konnte die Anmeldung gerade nicht versendet werden. Bitte prüfe Deine Internetverbindung und versuche es erneut oder nutze den Kontakt per E-Mail.",
-                    "fehler"
-                );
-                setzeSendeZustand(button, false);
-            }
+} catch (fehler) {
+    console.error("CCW Teilemarkt – Mailversand:", fehler);
+
+    const fehlermeldung = fehler.message || String(fehler);
+
+    setzeStatus(
+        form,
+        "Versand fehlgeschlagen: " + fehlermeldung,
+        "fehler"
+    );
+
+    setzeSendeZustand(button, false);
+}
         });
     }
 
